@@ -1,3 +1,5 @@
+console.log("[my-dino] Script loaded");
+
 const canvas = document.getElementById("game-canvas");
 
 if (canvas instanceof HTMLCanvasElement) {
