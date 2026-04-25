@@ -1,0 +1,20 @@
+.DS_Store
+
+# Keep Git metadata out of the index
+/.git/
+
+# Ignore local VS Code files except the launch configuration
+.vscode/*
+!.vscode/launch.json
+
+# Temporary files and logs
+*.log
+*.tmp
+*.swp
+*~
+
+# Common build outputs
+dist/
+build/
+out/
+coverage/

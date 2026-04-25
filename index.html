@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Runner Project</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">2D browser game project</p>
+      <h1>My Runner Project</h1>
+      <p class="intro">This starter uses standard browser features. The canvas below is ready for the runner.</p>
+    </header>
+
+    <section class="game-shell" aria-labelledby="game-area-title">
+      <div class="game-shell__header">
+        <h2 id="game-area-title">Game canvas</h2>
+        <span class="game-shell__hint">960 x 360</span>
+      </div>
+      <canvas
+        id="game-canvas"
+        width="960"
+        height="360"
+        aria-label="Runner game canvas"
+      ></canvas>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
