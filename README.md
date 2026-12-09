@@ -2,6 +2,8 @@
 
 ## Fossil Dash
 
+[Development stages, source code and tests](development/README.md)
+
 An endless runner built on the original HTML canvas starter. The dinosaur runs automatically along a rolling trail in Ember Valley. Jump over the crystal clusters to keep going.
 
 ### Open the game
