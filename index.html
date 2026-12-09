@@ -3,15 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Runner Project</title>
+  <meta name="theme-color" content="#fbf7eb">
+  <title>Fossil Dash · Fossil Arcade</title>
+  <link rel="icon" href="assets/footprint.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="page">
-    <h1>My Runner Project</h1>
-    <canvas id="game-canvas" width="960" height="360" aria-label="Runner game canvas"></canvas>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><img src="assets/footprint.png" alt="" width="36" height="36">Fossil Arcade</div>
+      <a class="download" href="my-dino.zip" download hidden id="download"><span class="download-arrow" aria-hidden="true">↓</span> Download game</a>
+    </div>
+  </header>
+  <main class="wrap page">
+    <div class="hero">
+      <div class="intro">
+        <p class="eyebrow"><span class="stripes" aria-hidden="true"></span> Endless runner</p>
+        <h1>Fossil Dash</h1>
+        <p class="description">Run through Ember Valley and leap over the crystals.</p>
+        <a class="study-shortcut" href="#playtest">EPQ playtest <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="scores" aria-label="Scores">
+        <div class="score-card"><div class="score-label"><span class="icon" data-icon="flag"></span>Distance</div><div class="score"><span id="distance">0000</span><small>m</small></div></div>
+        <div class="score-card best"><div class="score-label"><span class="icon" data-icon="cup"></span>Best run</div><div class="score"><span id="best">0000</span><small>m</small></div></div>
+      </div>
+    </div>
+    <section class="game-shell" aria-label="Fossil Dash game" aria-describedby="instructions">
+      <div class="game-shell__header">
+        <div class="location"><span class="icon" data-icon="mountain"></span><span id="location-name">Ember Valley</span></div>
+        <div class="surface-readout">
+          <span id="surface-name" data-surface="grass">Grass</span>
+          <span class="speed-readout"><span id="run-speed">0.0</span> m/s</span>
+        </div>
+        <div class="stamina-hud">
+          <label for="stamina">Stamina</label>
+          <span class="stamina-track"><meter id="stamina" min="0" max="100" value="100">100 of 100</meter></span>
+          <span id="stamina-value" aria-hidden="true">100</span>
+          <span id="stamina-message" role="status"></span>
+        </div>
+        <span id="status" class="status">Ready</span>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="game-canvas" width="624" height="208" role="img" tabindex="-1" aria-label="A mint-green crested dinosaur on a hilly trail in Ember Valley"></canvas>
+        <div class="lookahead" id="lookahead" hidden>
+          <canvas id="next-crystal" width="34" height="40" aria-hidden="true"></canvas>
+          <span id="next-name"></span><span aria-hidden="true">›</span>
+        </div>
+        <div class="overlay" id="overlay">
+          <h2 id="prompt">Ready to run?</h2>
+          <p id="result">Tap Space for low crystals. Hold for tall spires.</p>
+          <button type="button" id="action" class="play"><span class="icon" data-icon="play"></span><span id="action-label">Start run</span></button>
+        </div>
+      </div>
+      <div class="controls" id="instructions">
+        <div class="control-hints"><span class="controls-label">Controls</span><span class="keyboard-hint"><kbd>Space</kbd> Tap for low · Hold for high</span><span class="touch-hint">Tap for low · Hold for high</span></div>
+        <div class="trail-settings">
+          <label for="trail-mode">Trail</label>
+          <select id="trail-mode">
+            <option value="mixed">Mixed trail</option>
+            <option value="hills">Hill practice</option>
+            <option value="grass">Grass only</option>
+            <option value="sand">Sand only</option>
+            <option value="snow">Snow only</option>
+            <option value="ice">Ice only</option>
+          </select>
+          <label class="ease-pace"><input id="ease-pace" type="checkbox">Ease pace</label>
+        </div>
+        <button type="button" id="restart" class="restart"><span class="icon" data-icon="restart"></span>Restart <kbd>R</kbd></button>
+      </div>
+    </section>
+    <section class="study-card" id="playtest" tabindex="-1" aria-labelledby="study-title">
+      <div class="study-copy">
+        <p class="study-step" id="study-step" hidden></p>
+        <h2 id="study-title">EPQ playtest</h2>
+        <p id="study-description">Play two versions and rate each one. This browser saves your play time, restarts, best distance and ratings without your name.</p>
+      </div>
+      <div class="study-actions">
+        <button type="button" class="study-button primary" id="study-enter">Start playtest</button>
+        <button type="button" class="study-button primary" id="study-rate" hidden>Finish &amp; rate</button>
+        <button type="button" class="study-button" id="study-export" disabled>Download results CSV</button>
+        <button type="button" class="study-text-button" id="study-free" hidden>End playtest</button>
+      </div>
+      <p class="study-storage" id="study-storage" role="status" hidden></p>
+    </section>
+    <p id="announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+    <noscript>Enable JavaScript in your browser to play Fossil Dash.</noscript>
   </main>
-
+  <dialog class="study-dialog" id="study-survey" aria-labelledby="survey-title" aria-describedby="survey-instruction">
+    <div class="survey-heading">
+      <div>
+        <p class="study-step" id="survey-step"></p>
+        <h2 id="survey-title">Version ratings</h2>
+      </div>
+      <button type="button" class="survey-close" id="study-close" aria-label="Close ratings">×</button>
+    </div>
+    <p id="survey-instruction">Choose one answer for each question.</p>
+    <form id="study-form">
+      <div id="study-questions"></div>
+      <button type="submit" class="study-button primary" id="study-save">Save ratings</button>
+    </form>
+  </dialog>
+  <script src="art.js"></script>
+  <script src="hills.js"></script>
+  <script src="study-data.js"></script>
   <script src="game.js"></script>
+  <script src="study-ui.js"></script>
 </body>
 </html>
